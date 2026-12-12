@@ -105,8 +105,9 @@ fetch_window() {
             elif test("^[0-9]{4}-[0-9]{2}-[0-9]{2}") then .[0:10]
             else . end;
 
-        [.result.series[]? | .observations[]? | select(.value != null)
-         | {date: (.period_start | month_end), value: ((.value | tonumber?) // .value)}]
+        [.result.series[]? | .observations[]?
+         | (.value | tonumber?) as $v | select($v != null)
+         | {date: (.period_start | month_end), value: $v}]
     ')
 
     local fetched_count
